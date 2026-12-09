@@ -1,0 +1,23 @@
+{
+    "metric_name": "eval_result",
+    "gen_dir": "/work/scratch/kurse/kurs00110/im29rira/supp_neg_guidance_lam1.6_sub100/",
+    "eval_time": "2026-12-06 13:12:52",
+    "global_clip_avg": 24.8986,
+    "local_clip_avg": 22.4023,
+    "image_success_rate": 0.75,
+    "instance_success_rate": 0.9175,
+    "mIoU_avg": 0.8426,
+    "AP": 0.6954,
+    "AP50": 0.88,
+    "AP75": 0.7301,
+    "L2_success_rate": 0.875,
+    "L2_instance_success_rate": 0.9375,
+    "L3_success_rate": 0.8571,
+    "L3_instance_success_rate": 0.9524,
+    "L4_success_rate": 0.7407,
+    "L4_instance_success_rate": 0.9259,
+    "L5_success_rate": 0.55,
+    "L5_instance_success_rate": 0.89,
+    "L6_success_rate": 0.7333,
+    "L6_instance_success_rate": 0.9111
+}
