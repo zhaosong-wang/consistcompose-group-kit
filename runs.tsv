@@ -1,0 +1,11 @@
+run	variant	lam	name	priority	why
+0	baseline	0	baseline_sub100	auto	your own baseline: only if your setup check says UNPAIRED (added for you)
+1	neg_guidance	0.8	neg_guidance_lam0.8_sub100	A	weaker than 1.6 (1.6 was the best run so far)
+2	neg_guidance	2.4	neg_guidance_lam2.4_sub100	A	stronger than 1.6 (image 202 broke above about 2)
+3	extra_suppression	1.6	extra_suppression_lam1.6_sub100	A	weaker than 6.4 (6.4 had more extras than baseline)
+4	extra_suppression	3.2	extra_suppression_lam3.2_sub100	A	between 1.6 and 6.4
+5	neg_guidance	0.4	neg_guidance_lam0.4_sub100	B	very weak: close to baseline?
+6	neg_guidance	1.2	neg_guidance_lam1.2_sub100	B	near the best value so far
+7	neg_guidance	3.2	neg_guidance_lam3.2_sub100	B	strong: where does it break?
+8	extra_suppression	0.8	extra_suppression_lam0.8_sub100	B	very weak
+9	extra_suppression	12.8	extra_suppression_lam12.8_sub100	B	very strong: trend above 6.4
