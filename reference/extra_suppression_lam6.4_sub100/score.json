@@ -1,0 +1,23 @@
+{
+    "metric_name": "eval_result",
+    "gen_dir": "/work/scratch/kurse/kurs00110/im29rira/supp_extra_suppression_lam6.4_sub100/",
+    "eval_time": "2026-12-06 13:14:29",
+    "global_clip_avg": 24.9891,
+    "local_clip_avg": 22.5125,
+    "image_success_rate": 0.78,
+    "instance_success_rate": 0.9278,
+    "mIoU_avg": 0.8524,
+    "AP": 0.6857,
+    "AP50": 0.877,
+    "AP75": 0.7348,
+    "L2_success_rate": 0.875,
+    "L2_instance_success_rate": 0.9375,
+    "L3_success_rate": 0.9286,
+    "L3_instance_success_rate": 0.9762,
+    "L4_success_rate": 0.8889,
+    "L4_instance_success_rate": 0.963,
+    "L5_success_rate": 0.6,
+    "L5_instance_success_rate": 0.92,
+    "L6_success_rate": 0.5333,
+    "L6_instance_success_rate": 0.8667
+}
