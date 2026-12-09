@@ -1,0 +1,47 @@
+{
+ "params": {
+  "cfg_text_scale": 4.0,
+  "cfg_img_scale": 1.0,
+  "cfg_coord_scale": 1.6,
+  "cfg_interval": [
+   0.4,
+   1.0
+  ],
+  "timestep_shift": 3.0,
+  "num_timesteps": 50,
+  "cfg_renorm_min": 0.0,
+  "cfg_renorm_type": "global"
+ },
+ "model_snapshots": [
+  "6419fdace5a4a2837214e3f8ce1868420f3f73d0"
+ ],
+ "code": {
+  "consist_compose/__init__.py": "075f51e304586f4b",
+  "consist_compose/bagel.py": "9e0fbd9f4d2ec179",
+  "consist_compose/bagel_utils/data/__init__.py": "15397311214f7a07",
+  "consist_compose/bagel_utils/data/data_utils.py": "d75b33f28322454b",
+  "consist_compose/bagel_utils/data/transforms.py": "39b215df50a2eefd",
+  "consist_compose/bagel_utils/inferencer.py": "e38fa368b0375b19",
+  "consist_compose/bagel_utils/modeling/__init__.py": "1e1ecaf1647bcc5b",
+  "consist_compose/bagel_utils/modeling/autoencoder.py": "cc7a30b5fd26a5bc",
+  "consist_compose/bagel_utils/modeling/bagel/__init__.py": "59d4106be415927b",
+  "consist_compose/bagel_utils/modeling/bagel/bagel.py": "3a7cce4169ecc66f",
+  "consist_compose/bagel_utils/modeling/bagel/modeling_utils.py": "6fe5eed0513a462c",
+  "consist_compose/bagel_utils/modeling/bagel/qwen2_navit.py": "2d569c6c69987c87",
+  "consist_compose/bagel_utils/modeling/bagel/siglip_navit.py": "de8e9a448ba7428e",
+  "consist_compose/bagel_utils/modeling/qwen2/__init__.py": "c98f7445ec6af14d",
+  "consist_compose/bagel_utils/modeling/qwen2/configuration_qwen2.py": "541074d10078a144",
+  "consist_compose/bagel_utils/modeling/qwen2/modeling_qwen2.py": "c8935e385d15836a",
+  "consist_compose/bagel_utils/modeling/qwen2/tokenization_qwen2.py": "5add04cc0ef8e854",
+  "consist_compose/bagel_utils/modeling/qwen2/tokenization_qwen2_fast.py": "7f4177e86f80e3fe",
+  "consist_compose/bagel_utils/modeling/siglip/__init__.py": "1a0470f5ee0139f8",
+  "consist_compose/bagel_utils/modeling/siglip/configuration_siglip.py": "3064249ae6b6f330",
+  "consist_compose/bagel_utils/modeling/siglip/convert_siglip_to_hf.py": "91acbaf1745609c7",
+  "consist_compose/bagel_utils/modeling/siglip/image_processing_siglip.py": "2455839b8360701f",
+  "consist_compose/bagel_utils/modeling/siglip/modeling_siglip.py": "d601ad9987922ba8",
+  "consist_compose/bagel_utils/modeling/siglip/processing_siglip.py": "c70d6be66a05b42d",
+  "consist_compose/bagel_utils/modeling/siglip/tokenization_siglip.py": "04631ab91c49b47d",
+  "consist_compose/model.py": "51587d7abc34369e",
+  "consist_compose/utils.py": "6c1f704698f2e9cc"
+ }
+}
