@@ -1,0 +1,23 @@
+{
+    "metric_name": "eval_result",
+    "gen_dir": "/work/scratch/kurse/kurs00110/im29rira/supp_baseline_sub100/",
+    "eval_time": "2026-12-06 13:12:48",
+    "global_clip_avg": 24.7191,
+    "local_clip_avg": 22.5951,
+    "image_success_rate": 0.72,
+    "instance_success_rate": 0.9098,
+    "mIoU_avg": 0.849,
+    "AP": 0.716,
+    "AP50": 0.8717,
+    "AP75": 0.7806,
+    "L2_success_rate": 0.8333,
+    "L2_instance_success_rate": 0.9167,
+    "L3_success_rate": 0.9286,
+    "L3_instance_success_rate": 0.9762,
+    "L4_success_rate": 0.7407,
+    "L4_instance_success_rate": 0.9259,
+    "L5_success_rate": 0.55,
+    "L5_instance_success_rate": 0.89,
+    "L6_success_rate": 0.5333,
+    "L6_instance_success_rate": 0.8778
+}
