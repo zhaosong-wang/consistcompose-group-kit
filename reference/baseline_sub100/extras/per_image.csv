@@ -1,0 +1,101 @@
+id,caption,requested,wanted,wanted_try2,wanted_try3,same_object,missing,extra_outside,extra_inside,extra_hidden,check,extra_small,extra_lowconf,low_score_extras,stacked_requested_boxes,extras,review_flags,double_labels_removed,unlabelled_boxes
+1,a photo of a car and a car and a car and a bench,4,4,0,0,0,0,0,0,0,0,3,0,0,0,0,,0,0
+14,a photo of a bird and a giraffe and a cow,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+33,a photo of a toilet and a sink,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+41,a photo of a couch and a refrigerator,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+63,a photo of a bird and a bird and a car,3,3,0,0,0,0,0,2,2,0,1,0,0,0,2,extra_inside,0,0
+64,a photo of a bicycle and a bicycle,2,2,0,0,0,0,1,0,0,0,0,0,0,0,1,,0,0
+75,a photo of a giraffe and a giraffe,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+82,a photo of a tv and a chair and a chair and a bus and a chair,5,4,0,0,1,1,0,0,0,0,0,3,0,0,0,same_object|missing,0,0
+93,a photo of a refrigerator and a chair and a chair and a dining table and a bottle,5,5,1,0,0,0,0,0,0,2,1,4,0,0,0,try2_pairing|check,0,0
+95,a photo of a sheep and a sheep and a sheep and a sheep and a sheep and a car,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+97,a photo of a bird and a car,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+101,a photo of a dog and a dog and a toilet,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+103,a photo of a dining table and a bicycle and a car and a cup,4,4,0,0,0,0,0,0,0,0,0,1,0,0,0,,0,0
+111,a photo of a refrigerator and a chair,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+127,a photo of a car and a car and a fire hydrant,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+142,a photo of a microwave and a oven,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,1,0
+143,a photo of a truck and a car and a car,3,3,0,0,0,0,2,0,2,0,2,1,0,0,2,,0,0
+145,a photo of a refrigerator and a sink,2,2,0,0,0,0,1,0,0,0,0,0,0,0,1,,0,0
+150,a photo of a motorcycle and a bicycle and a bicycle and a bicycle and a bicycle,5,5,1,0,0,0,0,0,0,1,0,3,0,0,0,try2_pairing|check,3,0
+188,a photo of a airplane and a truck and a truck,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+191,a photo of a motorcycle and a umbrella,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+193,a photo of a potted plant and a chair and a potted plant and a potted plant and a potted plant,5,4,0,0,0,1,0,0,0,0,0,0,0,0,0,missing,0,0
+195,a photo of a sheep and a sheep,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+208,a photo of a chair and a teddy bear,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,missing,1,0
+209,a photo of a dog and a dog and a bicycle and a bicycle and a bicycle and a car,6,5,0,0,0,1,1,0,0,0,2,2,0,0,1,missing,0,0
+223,a photo of a dog and a bicycle,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+227,a photo of a spoon and a bowl and a banana,3,3,0,1,0,0,0,0,0,0,0,0,0,0,0,try3_pairing,0,0
+244,a photo of a bird and a giraffe,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+247,a photo of a bed and a backpack,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+249,a photo of a giraffe and a giraffe and a giraffe,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+256,a photo of a laptop and a chair and a laptop and a keyboard and a tv and a tv,6,4,0,0,0,2,0,0,0,1,0,0,0,0,0,missing|check,0,0
+265,a photo of a zebra and a zebra and a zebra and a zebra and a giraffe,5,5,0,0,0,0,0,0,0,1,0,0,0,0,0,check,4,0
+266,a photo of a bowl and a bowl and a bowl and a bowl and a apple and a dining table,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+288,a photo of a bench and a potted plant,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+294,a photo of a refrigerator and a microwave and a oven and a oven,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,,1,0
+297,a photo of a laptop and a microwave,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+298,a photo of a tv and a chair and a keyboard and a book,4,4,0,1,0,0,1,0,0,0,0,0,0,0,1,try3_pairing,0,0
+308,a photo of a bicycle and a backpack and a chair and a chair,4,4,2,0,0,0,0,1,1,2,0,1,0,0,1,try2_pairing|extra_inside|check,0,0
+310,a photo of a cat and a book,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+317,a photo of a motorcycle and a bottle,2,2,1,0,0,0,0,0,0,1,0,1,0,0,0,try2_pairing|check,0,0
+323,a photo of a car and a airplane and a truck and a truck,4,3,0,0,0,1,1,0,0,0,0,0,0,0,1,missing,0,0
+324,a photo of a tv and a laptop and a chair and a chair and a tv,5,4,0,0,0,1,0,0,0,1,0,0,0,0,0,missing|check,1,0
+327,a photo of a scissors and a scissors,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,missing,0,0
+333,a photo of a dining table and a refrigerator and a oven,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+338,a photo of a sandwich and a fork and a bowl and a dining table,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+340,a photo of a bicycle and a bicycle and a bicycle and a bicycle,4,4,0,0,0,0,0,0,0,0,0,1,0,0,0,,0,0
+341,a photo of a airplane and a parking meter,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+362,a photo of a cat and a bowl and a book,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+366,a photo of a chair and a cat and a tv,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+394,a photo of a tv and a chair and a bed,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+408,a photo of a cake and a cake and a cake and a cake and a cake and a cake,6,6,0,1,0,0,0,0,0,0,0,1,0,0,0,try3_pairing,0,0
+414,a photo of a car and a donut,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+430,a photo of a knife and a knife and a knife and a knife and a scissors,5,4,2,0,0,1,0,0,0,6,0,2,0,0,0,try2_pairing|missing|check,2,0
+444,a photo of a chair and a chair and a dining table and a refrigerator,4,4,0,0,0,0,0,1,1,1,0,1,0,0,1,extra_inside|check,0,0
+453,a photo of a kite and a kite and a kite and a kite and a kite and a kite,6,6,2,0,0,0,0,2,2,2,0,2,0,1,2,try2_pairing|extra_inside|stacked_boxes|check,0,0
+455,a photo of a airplane and a airplane and a airplane and a dining table,4,4,1,0,0,0,1,0,0,0,0,2,0,1,1,try2_pairing|stacked_boxes,0,0
+458,a photo of a cat and a bowl and a chair and a chair and a couch,5,5,0,0,1,0,0,0,0,0,0,0,0,0,0,same_object,0,0
+483,a photo of a motorcycle and a teddy bear,2,2,0,1,0,0,0,0,0,0,0,0,0,0,0,try3_pairing,0,0
+488,a photo of a couch and a chair,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+497,a photo of a dog and a tv and a potted plant,3,3,0,0,0,0,1,0,0,0,0,0,0,0,1,,0,0
+501,a photo of a bowl and a orange and a orange and a orange and a cup and a cup,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+505,a photo of a bowl and a orange,2,2,0,0,0,0,2,0,1,0,0,0,0,0,2,,0,0
+516,a photo of a dog and a chair and a bowl,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+520,a photo of a dog and a car and a motorcycle and a motorcycle,4,3,0,0,0,1,0,0,0,0,0,0,0,1,0,missing|stacked_boxes,1,0
+523,a photo of a cow and a cow and a motorcycle and a cow,4,4,0,0,0,0,0,0,0,0,1,0,0,0,0,,1,0
+533,a photo of a chair and a tv and a laptop and a laptop and a tv and a tv,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,,1,0
+545,a photo of a car and a car and a car and a truck,4,4,0,0,0,0,3,0,0,1,2,3,0,1,3,stacked_boxes|check,0,0
+553,a photo of a car and a car and a bus and a bus,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,,1,0
+556,a photo of a car and a train and a boat and a truck,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,,3,0
+560,a photo of a motorcycle and a motorcycle and a motorcycle and a car and a car and a motorcycle,6,5,0,0,0,1,0,0,0,1,0,1,0,1,0,missing|stacked_boxes|check,0,0
+561,a photo of a bus and a car and a car and a car and a car,5,5,1,0,0,0,0,1,1,0,3,7,0,0,1,try2_pairing|extra_inside,0,0
+564,a photo of a bird and a bird and a bird and a bird,4,4,0,0,0,0,1,0,0,0,0,3,0,0,1,,0,0
+565,a photo of a horse and a sheep and a sheep and a sheep,4,4,1,0,0,0,5,2,6,1,0,2,1,0,7,try2_pairing|extra_inside|low_score_extra|check,2,0
+573,a photo of a bench and a suitcase and a handbag and a suitcase,4,4,0,0,0,0,1,0,0,0,0,1,0,0,1,,2,0
+581,a photo of a car and a motorcycle and a bus and a bus,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+589,a photo of a car and a car and a train and a truck,4,4,0,0,0,0,1,0,0,0,0,0,0,0,1,,8,0
+597,a photo of a potted plant and a train and a potted plant and a potted plant,4,4,0,0,0,0,0,0,0,0,0,1,0,0,0,,0,0
+601,a photo of a car and a car and a car and a car,4,4,1,0,0,0,0,0,0,0,1,2,0,2,0,try2_pairing|stacked_boxes,0,0
+610,a photo of a bench and a potted plant and a potted plant and a potted plant and a potted plant and a cat,6,5,0,0,0,1,1,0,0,0,0,0,0,0,1,missing,0,0
+616,a photo of a umbrella and a giraffe and a giraffe and a giraffe,4,3,0,0,0,1,1,0,0,0,0,0,0,1,1,missing|stacked_boxes,0,0
+617,a photo of a traffic light and a traffic light and a traffic light and a bus,4,4,0,1,0,0,1,0,0,1,0,0,0,0,1,try3_pairing|check,0,0
+625,a photo of a potted plant and a cat and a laptop and a mouse,4,3,0,0,1,1,0,0,0,1,0,0,0,0,0,same_object|missing|check,0,0
+626,a photo of a bed and a chair and a suitcase and a suitcase and a suitcase,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+627,a photo of a suitcase and a suitcase and a suitcase and a suitcase,4,4,0,0,0,0,1,0,0,0,0,2,0,1,1,stacked_boxes,0,0
+633,a photo of a cow and a cow and a cow and a cow and a cow and a cow,6,6,0,0,0,0,0,0,0,0,0,0,0,1,0,stacked_boxes,0,0
+640,a photo of a dog and a cat and a chair and a chair,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,,2,0
+655,a photo of a suitcase and a suitcase and a suitcase and a suitcase and a suitcase,5,5,0,0,0,0,1,0,0,0,0,0,0,0,1,,0,0
+684,a photo of a cake and a teddy bear and a bench and a cake and a dining table,5,5,0,0,0,0,0,0,0,1,0,0,0,0,0,check,0,0
+700,a photo of a dog and a dog and a chair and a chair and a car,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
+720,a photo of a umbrella and a chair and a chair and a chair and a umbrella and a chair,6,6,0,0,0,0,1,0,1,0,0,1,0,0,1,,0,0
+722,a photo of a truck and a truck and a truck and a truck and a truck,5,5,1,0,0,0,0,0,0,0,0,1,0,2,0,try2_pairing|stacked_boxes,0,0
+727,a photo of a umbrella and a bench and a bench and a chair and a dining table and a chair,6,5,2,0,0,1,0,0,0,0,0,3,0,0,0,try2_pairing|missing,2,0
+730,a photo of a boat and a boat and a boat and a boat and a boat and a boat,6,6,0,0,0,0,2,1,2,0,6,4,0,0,3,extra_inside,0,0
+736,a photo of a cat and a cat and a backpack and a suitcase and a backpack,5,4,0,0,0,1,0,0,0,3,0,0,0,0,0,missing|check,1,0
+739,a photo of a cat and a laptop and a chair and a dining table and a laptop,5,4,0,0,0,1,0,0,0,0,0,0,0,0,0,missing,1,0
+747,a photo of a dining table and a broccoli and a broccoli and a broccoli and a broccoli and a broccoli,6,6,0,0,0,0,0,0,0,0,1,2,0,0,0,,0,0
+773,a photo of a apple and a broccoli and a banana and a orange and a dining table,5,5,0,0,0,0,1,7,7,0,0,2,0,0,8,extra_inside,1,0
+776,a photo of a dining table and a cup and a fork and a broccoli and a broccoli,5,5,0,0,0,0,0,0,0,0,0,1,0,0,0,,0,0
+790,a photo of a banana and a banana and a apple and a orange and a apple,5,4,0,0,0,1,0,0,0,0,0,1,0,0,0,missing,1,0
+799,a photo of a wine glass and a wine glass and a wine glass and a wine glass and a wine glass,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0
