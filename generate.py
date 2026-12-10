@@ -31,7 +31,7 @@ KIT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, KIT)
 from suppression import VARIANTS, alt_prompt_for, generate  # noqa: E402
 
-KIT_VERSION = "1.1"
+KIT_VERSION = "1.2"
 
 
 def set_seed(seed):
@@ -116,8 +116,12 @@ def main():
     args = ap.parse_args()
     seed, box_seed, max_iou = 42, 0, 0.1           # fixed for the whole group: do not change
 
+    import consist_compose
     from consist_compose import ConsistComposeBagelModel
     from consist_compose.bagel import BASE_PARAMS
+    print(f"ConsistCompose code used: {os.path.dirname(consist_compose.__file__)}", flush=True)
+    if os.path.join("group_kit", "ref_code") not in consist_compose.__file__:
+        print("WARNING: not the kit's bundled code (group_kit/ref_code). Results may not match Ita's.", flush=True)
 
     data = json.load(open(args.coco_path, encoding="utf-8"))
     ids = [l.strip() for l in open(args.ids_file) if l.strip()]

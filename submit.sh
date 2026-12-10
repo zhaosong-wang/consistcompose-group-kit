@@ -3,6 +3,8 @@
 #   bash group_kit/submit.sh preflight      checks paths and envs (no job, a few seconds)
 #   bash group_kit/submit.sh check          setup check job (~15 min). Must PASS before any run.
 #   bash group_kit/submit.sh run 3          one run from runs.tsv (~3 h). Several: run 3 4
+#   bash group_kit/submit.sh best 300       the best-λ runs on 100, 300 or 800 images (baseline, neg_cfg,
+#                                           neg_guidance λ 1.6, extra_suppression λ 1.6)
 #   bash group_kit/submit.sh list           the runs in runs.tsv
 KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$KIT_DIR/config.sh"
@@ -49,6 +51,8 @@ preflight() {
   fi
   [ -d "$HF_HOME_DIR/hub/models--sensenova--ConsistCompose-BAGEL-7B-MoT" ] || fail "model weights not found in HF_HOME_DIR='$HF_HOME_DIR'. Set HF_HOME_DIR in config.sh."
   [ -f "$IDS_FILE" ] || fail "missing $IDS_FILE (Ita: run prepare_kit.sh)"
+  [ -f "$SUB300_FILE" ] || fail "missing $SUB300_FILE (Ita: run prepare_kit.sh)"
+  [ -f "$KIT_DIR/ref_code/consist_compose/__init__.py" ] || fail "missing group_kit/ref_code/ (the bundled ConsistCompose code; Ita: run prepare_kit.sh)"
   ls "$KIT_DIR"/reference/check_image/baseline_bagel_*.jpg >/dev/null 2>&1 && [ -f "$KIT_DIR/reference/check_image/setup.json" ] \
     || fail "missing reference check files (Ita: run prepare_kit.sh)"
   mkdir -p "$LOG_DIR" 2>/dev/null && [ -w "$LOG_DIR" ] || fail "cannot write to $LOG_DIR"
@@ -65,9 +69,21 @@ submit_run() {   # $1 run number
   NAME=$(echo "$LINE" | cut -f4)
   [ -f "$OUT_ROOT/$NAME/DONE" ] && { echo "run $N ($NAME): already DONE, not submitted"; return; }
   queued "kit-run$N" "run $N" && { echo "run $N ($NAME): already waiting or running, not submitted"; return; }
-  R=$(start_job "kit-run$N" "$RUN_TIME" run "$N") || { echo "run $N: could not start the job"; return; }
+  if [ "$RUNNER" = local ]; then   # one GPU machine: runs go into one queue, one after another
+    LOCAL_QUEUE+=("$N"); echo "run $N ($NAME): queued (runs one after another on this machine)"; return
+  fi
+  local T; T=$(time_for "$NAME")
+  R=$(start_job "kit-run$N" "$T" run "$N") || { echo "run $N: could not start the job"; return; }
   echo "run $N ($NAME): started (${R%%|*}). Log: ${R#*|}"
 }
+
+start_local_queue() {   # RUNNER=local: run the queued runs one after another in the background
+  [ ${#LOCAL_QUEUE[@]} -gt 0 ] || return
+  local log="$LOG_DIR/local-queue-$(date +%Y%m%d-%H%M%S).out"
+  nohup bash -c 'k="$1"; shift; for n in "$@"; do bash "$k/job.sh" "$k" run "$n"; done' _ "$KIT_DIR" "${LOCAL_QUEUE[@]}" > "$log" 2>&1 &
+  echo "local queue started (pid $!): runs ${LOCAL_QUEUE[*]}. Log: $log"
+}
+LOCAL_QUEUE=()
 
 case "$MODE" in
   preflight) preflight; exit $? ;;
@@ -77,6 +93,11 @@ case "$MODE" in
     R=$(start_job kit-check "$CHECK_TIME" check) || { echo "could not start the check job"; exit 1; }
     echo "Setup check started (${R%%|*}). Log: ${R#*|}"
     echo "When it ends:  tail -5 ${R#*|}   (last line must start with: SETUP CHECK: PASS)" ;;
+  best)
+    case "${1:-}" in 100) set -- $BEST_100;; 300) set -- $BEST_300;; 800) set -- $BEST_800;;
+      *) echo "usage: bash group_kit/submit.sh best 100|300|800"; exit 1;; esac
+    echo "best-λ runs: $*"
+    exec bash "$0" run "$@" ;;
   run)
     [ $# -ge 1 ] || { echo "usage: bash group_kit/submit.sh run <number> [number ...]"; exit 1; }
     preflight || exit 1
@@ -86,6 +107,7 @@ case "$MODE" in
       submit_run 0
     fi
     for N in "$@"; do submit_run "$N"; done
+    start_local_queue
     echo "See progress any time:  bash group_kit/status.sh" ;;
-  *) sed -n 2,7p "$0"; exit 1 ;;
+  *) sed -n 2,9p "$0"; exit 1 ;;
 esac

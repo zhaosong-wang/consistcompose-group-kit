@@ -130,11 +130,12 @@ def object_type(label):
 
 
 # ---------------------------------------------------------------- the rule (pure function, no GPU needed)
-def analyse_type(requested, detections, try3=True):
+def analyse_type(requested, detections, try3=True, try2=True):
     """
     requested:  list of boxes asked for (one object type)
     detections: list of dicts {"box": [...], "score": float} for the same type
     try3:       v6 rules (try 3 + same_object); False = v5 rules
+    try2:       pairing try 2 (object drawn smaller, inside its box); False only for the ablation (--no_try2)
     Returns (det_results, n_missing) where det_results is one dict per detection.
     """
     n_req, n_det = len(requested), len(detections)
@@ -156,7 +157,7 @@ def analyse_type(requested, detections, try3=True):
     # Try 2: still-unpaired requested boxes; detection mostly inside the box (IoA >= PAIR_IOA)
     cands = []
     for r, rb in enumerate(requested):
-        if req_taken[r]:
+        if req_taken[r] or not try2:
             continue
         for d, det in enumerate(detections):
             if pair_of_det[d] is None and ioa(det["box"], rb) >= PAIR_IOA:
@@ -225,7 +226,7 @@ def analyse_type(requested, detections, try3=True):
     return results, n_missing
 
 
-def analyse_image(segments, detections_by_type, image_area=IMG_SIZE * IMG_SIZE, try3=True):
+def analyse_image(segments, detections_by_type, image_area=IMG_SIZE * IMG_SIZE, try3=True, try2=True):
     """segments: [{"bbox": [x1,y1,x2,y2] in pixels, "label": "a chair"}, ...]"""
     requested_by_type = {}
     for s in segments:
@@ -236,7 +237,7 @@ def analyse_image(segments, detections_by_type, image_area=IMG_SIZE * IMG_SIZE, 
                             "extra_outside": 0, "extra_inside": 0, "extra_hidden": 0, "check": 0, "extra_small": 0, "extra_lowconf": 0,
                             "low_score_extras": 0, "stacked_requested_boxes": 0}
     for t, req in requested_by_type.items():
-        res, n_missing = analyse_type(req, detections_by_type.get(t, []), try3=try3)
+        res, n_missing = analyse_type(req, detections_by_type.get(t, []), try3=try3, try2=try2)
         summary["requested"] += len(req)
         summary["missing"] += n_missing
         for r in res:
@@ -495,6 +496,7 @@ def main():
                     help="joint (v5, default): one GroundingDINO call with all words; per_type: one call per word (v1-v4)")
     ap.add_argument("--no_cross_nms", action="store_true", help="turn off the v5 cross-label NMS")
     ap.add_argument("--no_try3", action="store_true", help="turn off the v6 rules (try 3 + same_object) = v5")
+    ap.add_argument("--no_try2", action="store_true", help="ablation only: turn off pairing try 2 (object drawn smaller)")
     ap.add_argument("--unrequested", action="store_true",
                     help="v7: also count extras of COCO types NOT in the prompt (own columns)")
     args = ap.parse_args()
@@ -550,7 +552,7 @@ def main():
             for s in segments:
                 req_by_type.setdefault(object_type(s["label"]), []).append(s["bbox"])
             dets, double_removed = resolve_double_labels(dets, req_by_type)
-        per_det, summary = analyse_image(segments, dets, try3=not args.no_try3)
+        per_det, summary = analyse_image(segments, dets, try3=not args.no_try3, try2=not args.no_try2)
         if args.unrequested:
             if unreq is None:
                 unreq = detect_unrequested(model, image_np, unreq_words)
@@ -639,6 +641,8 @@ def main():
                      "try3_same_object": not args.no_try3,
                      "unrequested": args.unrequested},
     }
+    if args.no_try2:                       # only written when off, so normal runs keep the same settings as v7.2
+        summary["settings"]["try2"] = False
     json.dump(summary, open(os.path.join(args.out_dir, "summary.json"), "w"), indent=2)
     print(json.dumps(summary, indent=2))
     if missing_images:

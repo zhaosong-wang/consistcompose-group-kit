@@ -8,7 +8,8 @@ Every run is compared with ITS OWN baseline on the same images (paired):
 The graph shows the CHANGE vs the baseline (0 = no change), so runs of different people fit on one axis.
 
 Folders: counter folders with per_image.csv. The run name gives the variant and lambda:
-  <variant>_lam<value>_sub100  (kit layout <root>/<run>/extras, or old layout <root>/extras_<run>);  baseline_sub100.
+  <variant>_lam<value>_sub100 or _all800  (kit layout <root>/<run>/extras, or old layout <root>/extras_<run>);
+  baseline_sub100 / baseline_all800 (a run uses the baseline of the same folder and image set).
 Other runs (neg_cfg, ...) are listed in the table but not drawn (no lambda).
 
   python group_kit/plot_lambda.py --ids group_kit/subset_100.txt --base $S/extras_baseline_sub100 \
@@ -24,7 +25,7 @@ import os
 import random
 import re
 
-NAME_RE = re.compile(r"^(neg_guidance|extra_suppression)_lam([0-9.]+)_sub100$")
+NAME_RE = re.compile(r"^(neg_guidance|extra_suppression)_lam([0-9.]+)_(sub100|sub300|all800)$")
 COLORS = {"neg_guidance": "#1f5fa8", "extra_suppression": "#d17a00"}
 MARKERS = "osD^v<>p"
 
@@ -70,8 +71,8 @@ def main():
     own_base, runs = {}, []
     for f in a.folders:
         root, name = locate(f)
-        if name == "baseline_sub100":
-            own_base[root] = load(f, ids)
+        if name.startswith("baseline_"):
+            own_base[(root, name.split("_")[-1])] = load(f, ids)   # one baseline per folder and image set
         else:
             runs.append((root, name, load(f, ids)))
     people = sorted({r for r, _, _ in runs})
@@ -81,7 +82,8 @@ def main():
           f"{'95% interval':>17s} {'recall':>7s} {'Δrecall':>8s}")
     points = []
     for root, name, d in runs:
-        base, tag = (own_base[root], "own") if root in own_base else (default_base, "Ita's")
+        key = (root, name.split("_")[-1])
+        base, tag = (own_base[key], "own") if key in own_base else (default_base, "--base")
         common = [i for i in d if i in base]
         diff = [d[i][0] - base[i][0] for i in common]
         dm = sum(diff) / len(diff)

@@ -9,3 +9,22 @@ run	variant	lam	name	priority	why
 7	neg_guidance	3.2	neg_guidance_lam3.2_sub100	B	strong: where does it break?
 8	extra_suppression	0.8	extra_suppression_lam0.8_sub100	B	very weak
 9	extra_suppression	12.8	extra_suppression_lam12.8_sub100	B	very strong: trend above 6.4
+10	baseline	0	baseline_all800	800	baseline on all 800 images (needed: the old 800 baseline used other seeds)
+11	neg_guidance	0.4	neg_guidance_lam0.4_all800	800	λ sweep on all 800 images
+12	neg_guidance	0.8	neg_guidance_lam0.8_all800	800	λ sweep on all 800 images
+13	neg_guidance	1.2	neg_guidance_lam1.2_all800	800	λ sweep on all 800 images
+14	neg_guidance	1.6	neg_guidance_lam1.6_all800	800	λ sweep on all 800 images
+15	neg_guidance	2.4	neg_guidance_lam2.4_all800	800	λ sweep on all 800 images
+16	neg_guidance	3.2	neg_guidance_lam3.2_all800	800	λ sweep on all 800 images
+17	extra_suppression	0.8	extra_suppression_lam0.8_all800	800	λ sweep on all 800 images
+18	extra_suppression	1.6	extra_suppression_lam1.6_all800	800	λ sweep on all 800 images
+19	extra_suppression	3.2	extra_suppression_lam3.2_all800	800	λ sweep on all 800 images
+20	extra_suppression	6.4	extra_suppression_lam6.4_all800	800	λ sweep on all 800 images
+21	extra_suppression	12.8	extra_suppression_lam12.8_all800	800	λ sweep on all 800 images
+22	neg_guidance	1.6	neg_guidance_lam1.6_sub100	best100	best λ, 100 images
+23	neg_cfg	0	neg_cfg_sub100	best100	neg_cfg (no λ), 100 images
+24	baseline	0	baseline_sub300	best300	baseline, 300 images
+25	neg_cfg	0	neg_cfg_sub300	best300	neg_cfg (no λ), 300 images
+26	neg_guidance	1.6	neg_guidance_lam1.6_sub300	best300	best λ, 300 images
+27	extra_suppression	1.6	extra_suppression_lam1.6_sub300	best300	best λ, 300 images
+28	neg_cfg	0	neg_cfg_all800	best800	neg_cfg (no λ), 800 images

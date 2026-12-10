@@ -356,3 +356,13 @@ def test_v73_main_precision_counts_inside_extras():
              "extra_lowconf": 3, "extra_small": 2}]
     pr = precision_recall(rows)
     assert pr["precision_confirmed"] == pytest.approx(90 / (90 + 5 + 10), abs=1e-4)    # lowconf, small not counted
+
+
+def test_ablation_no_try2_leaves_small_object_unpaired():
+    """--no_try2 (ablation): an object drawn small inside its box is no longer paired -> missing + extra_inside."""
+    req = [[100, 100, 300, 300]]
+    dets = [{"box": [150, 150, 230, 230], "score": 0.6}]               # IoU 0.16, fully inside the box
+    res, miss = analyse_type(req, dets)
+    assert res[0]["status"] == "wanted_try2" and miss == 0
+    res, miss = analyse_type(req, dets, try2=False)
+    assert res[0]["status"] == "extra_inside" and miss == 1
