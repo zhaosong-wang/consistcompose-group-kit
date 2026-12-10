@@ -14,6 +14,8 @@ You need a working ConsistCompose + MIG-Bench setup (the same one you use for th
 - one big GPU per job (an A100 works). Slurm is optional: without `sbatch` the jobs run in the background on this machine.
 The setup check tells you if something is missing.
 
+**The kit brings its own ConsistCompose code** (`group_kit/ref_code/`, Ita's version incl. her `bagel.py` changes). Jobs use that code, not the `consist_compose/` in your repo, so everyone generates with exactly the same code. Do not copy or edit `bagel.py` or other repo files; your repo is still needed for `eval/data`, `eval/MIG_Bench` and the model weights.
+
 ## What the variants do (short)
 Each guided step mixes several predictions of the model (ConsistCompose, layout_t2i):
 
@@ -64,6 +66,14 @@ bash group_kit/submit.sh run 3 4
 ```
 Each job does everything: generates the 100 images → counts the extras → computes the MIG-Bench score (mIoU, AP).
 
+**4b. Best-λ runs on 100, 300 or 800 images (optional, ask Ita which).** One command per image count; each starts the
+baseline, neg_cfg, neg_guidance λ 1.6 and extra_suppression λ 1.6 on the same images (300 = the 100 + 200 fixed more):
+```bash
+bash group_kit/submit.sh best 100     # about 3 h per run
+bash group_kit/submit.sh best 300     # about 8 h per run
+bash group_kit/submit.sh best 800     # about 20 h per run
+```
+
 **5. Watch the progress (any time).**
 ```bash
 bash group_kit/status.sh
@@ -106,7 +116,8 @@ python group_kit/plot_lambda.py --ids group_kit/subset_100.txt --base group_kit/
 | `compare_extras.py` | one table for many runs |
 | `plot_lambda.py` | graph + table: change in extras and recall vs λ, paired with the right baseline, 95% intervals |
 | `test_kit.py`, `test_count_extras.py` | tests (the setup check runs them) |
-| `subset_100.txt`, `reference/` | the 100 image ids, Ita's reference image and results |
+| `subset_100.txt`, `subset_300.txt`, `all_800.txt` | the image lists (300 contains the 100) |
+| `reference/`, `ref_code/` | Ita's reference images/results, and her ConsistCompose code that the jobs use |
 | `AGENTS.md` | rules for coding agents (Claude Code, Codex, ...) |
 
 ## Problems
@@ -117,7 +128,8 @@ python group_kit/plot_lambda.py --ids group_kit/subset_100.txt --base group_kit/
 | `PASS (UNPAIRED)` | fine: your own baseline (run 0) is added to your runs for you |
 | `PREFLIGHT` names a missing MIG-Bench / GroundingDINO file or the model | your ConsistCompose + MIG-Bench setup is not complete on this cluster: set it up as for the normal evaluation, or ask Ita |
 | `CUDA out of memory` in a log | ask your cluster for a bigger GPU in `SBATCH_FLAGS` (e.g. `--gres=gpu:a100:1`), then run the same command again |
-| no `sbatch` on your machine | fine: the kit runs the job in the background on this machine (`RUNNER=local`); keep the machine on |
+| no `sbatch` on your machine | fine: the kit runs the jobs in the background on this machine, one after another (`RUNNER=local`); keep the machine on |
+| an error about `bagel.py` / `ConsistComposeBagelModel` / `dtype` | your kit is older than v1.2: get the new zip from Ita (it brings her `bagel.py`); do not edit your repo |
 | status `stopped` | `bash group_kit/submit.sh run <number>` again |
 | `RUN n: FAIL (scoring)` | run it again; if it fails 2 times, send the log to Ita |
 | job waits long in the queue | normal (shared course GPUs); do not submit it again |

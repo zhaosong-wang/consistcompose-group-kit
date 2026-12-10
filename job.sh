@@ -9,7 +9,7 @@ source "$KIT_DIR/config.sh"
 use_env() {   # activate a conda env (and the CUDA module, if one is set)
   source "$CONDA_ACTIVATE" "$1" || { echo "ERROR: cannot activate conda env '$1' (see config.sh)"; exit 1; }
   if [ -n "$CUDA_MODULE" ]; then module load "$CUDA_MODULE" 2>/dev/null || echo "WARNING: module $CUDA_MODULE not loaded"; fi
-  export HF_HOME="$HF_HOME_DIR" HF_HUB_OFFLINE="$HF_OFFLINE" TQDM_DISABLE=1 PYTHONPATH="$REPO:${PYTHONPATH:-}"
+  export HF_HOME="$HF_HOME_DIR" HF_HUB_OFFLINE="$HF_OFFLINE" TQDM_DISABLE=1 PYTHONPATH="$KIT/ref_code:$REPO:${PYTHONPATH:-}"   # kit code first
 }
 
 count_and_score() {   # $1 = run folder (with images/), $2 = ids file
@@ -47,7 +47,7 @@ if [ "$MODE" = "check" ]; then
   cd "$REPO" || exit 1
   nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | sed 's/^/GPU: /'
   python "$KIT/generate.py" --coco_path "$COCO_PATH" --run_dir "$RUN_DIR" --ids_file "$IDS_FILE" \
-      --check_dir "$KIT/reference/check_image" --repo "$REPO" | tee "$RUN_DIR/check_image.txt" \
+      --check_dir "$KIT/reference/check_image" --repo "$KIT/ref_code" | tee "$RUN_DIR/check_image.txt" \
       || { echo "SETUP CHECK: FAIL (generation crashed, see above)"; exit 1; }
   VERDICT=$(grep -oE 'CHECK RESULT: [A-Z]+' "$RUN_DIR/check_image.txt" | awk '{print $3}')
   [ -n "$VERDICT" ] || { echo "SETUP CHECK: FAIL (no check result)"; exit 1; }
@@ -72,15 +72,20 @@ if [ "$MODE" = "run" ]; then
   [ -n "$LINE" ] || { echo "ERROR: no run $ARG in runs.tsv"; exit 1; }
   VARIANT=$(echo "$LINE" | cut -f2); LAM=$(echo "$LINE" | cut -f3); NAME=$(echo "$LINE" | cut -f4)
   RUN_DIR="$OUT_ROOT/$NAME"; mkdir -p "$RUN_DIR"
-  echo "=== run $ARG: $NAME (variant $VARIANT, lambda $LAM) -> $RUN_DIR"
+  IDS=$(ids_for "$NAME")
+  [[ "$NAME" == *_sub300 && ! -f "$IDS" ]] && { echo "ERROR: missing $IDS (Ita: run prepare_kit.sh)"; exit 1; }
+  if [ ! -f "$IDS" ]; then   # all 800 COCO-Position ids, made once from the data file
+    python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('\n'.join(sorted(d, key=lambda k: (len(k), k))))" "$COCO_PATH" > "$IDS"
+  fi
+  echo "=== run $ARG: $NAME (variant $VARIANT, lambda $LAM, $(grep -c . "$IDS") images) -> $RUN_DIR"
   use_env "$GEN_ENV"
   cd "$REPO" || exit 1
   nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | sed 's/^/GPU: /'
-  python "$KIT/generate.py" --coco_path "$COCO_PATH" --run_dir "$RUN_DIR" --ids_file "$IDS_FILE" \
+  python "$KIT/generate.py" --coco_path "$COCO_PATH" --run_dir "$RUN_DIR" --ids_file "$IDS" \
       --variant "$VARIANT" --lam "$LAM" || { echo "RUN $ARG: FAIL (generation). Start it again: it continues."; exit 1; }
   N=$(n_images "$RUN_DIR/images")
-  [ "$N" -eq "$(grep -c . "$IDS_FILE")" ] || { echo "RUN $ARG: FAIL (only $N images). Start it again: it continues."; exit 1; }
-  ( count_and_score "$RUN_DIR" "$IDS_FILE" ) || { echo "RUN $ARG: FAIL (scoring). Start it again: images are kept."; exit 1; }
+  [ "$N" -eq "$(grep -c . "$IDS")" ] || { echo "RUN $ARG: FAIL (only $N images). Start it again: it continues."; exit 1; }
+  ( count_and_score "$RUN_DIR" "$IDS" ) || { echo "RUN $ARG: FAIL (scoring). Start it again: images are kept."; exit 1; }
   date > "$RUN_DIR/DONE"
   echo "RUN $ARG: DONE ($NAME)"
   exit 0

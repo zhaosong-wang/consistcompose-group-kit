@@ -44,9 +44,17 @@ def test_seed():
 def test_subset(coco):
     ids = [l.strip() for l in open(os.path.join(KIT, "subset_100.txt")) if l.strip()]
     check("subset has 100 different ids", len(ids) == 100 and len(set(ids)) == 100, f"{len(ids)} ids")
+    p300 = os.path.join(KIT, "subset_300.txt")
+    if os.path.exists(p300):
+        i300 = [l.strip() for l in open(p300) if l.strip()]
+        check("subset_300: 300 different ids, contains all 100", len(set(i300)) == 300 == len(i300) and set(ids) <= set(i300))
+    else:
+        check("subset_300.txt present", False, "run prepare_kit.sh")
     if coco:
         data = json.load(open(coco, encoding="utf-8"))
         check("all subset ids are in coco_position.jsonl", all(i in data for i in ids))
+        if os.path.exists(p300):
+            check("all subset_300 ids are in coco_position.jsonl", all(i in data for i in i300))
 
 
 def test_runs_tsv():
@@ -55,12 +63,14 @@ def test_runs_tsv():
     ok = len(rows) > 0 and len({r["run"] for r in rows}) == len(rows)
     for r in rows:
         lam = float(r["lam"])
-        if r["run"] == "0":                      # own baseline (only for an UNPAIRED setup)
-            ok &= r["variant"] == "baseline" and lam == 0 and r["name"] == "baseline_sub100"
+        sets = ("sub100", "sub300", "all800")
+        if r["variant"] in ("baseline", "neg_cfg"):    # no λ
+            ok &= lam == 0 and r["name"] in [f"{r['variant']}_{x}" for x in sets]
             continue
         ok &= r["variant"] in VARIANTS and r["variant"] in ("neg_guidance", "extra_suppression") and lam > 0
-        ok &= r["name"] == f"{r['variant']}_lam{r['lam']}_sub100"
-    check("runs.tsv: run 0 = baseline, others valid variants with lambda > 0, names match", ok)
+        ok &= r["name"] in [f"{r['variant']}_lam{r['lam']}_{x}" for x in sets]
+    ok &= len({r["name"] for r in rows}) == len(rows)
+    check("runs.tsv: unique names, valid variants, λ > 0 only for the push variants, sets sub100/sub300/all800", ok)
 
 
 def test_alt_prompts(coco):
@@ -84,6 +94,8 @@ def test_reference_check_files():
     ok = "setup.json" in have and any(f.startswith("baseline_bagel_") for f in have) \
         and any(f.startswith("neg_guidance_lam") for f in have)
     check("reference check files (setup.json, baseline and neg_guidance images)", ok, "run prepare_kit.sh")
+    check("bundled ConsistCompose code (ref_code/consist_compose)",
+          os.path.isfile(os.path.join(KIT, "ref_code", "consist_compose", "__init__.py")), "run prepare_kit.sh")
 
 
 def test_counter():

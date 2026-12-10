@@ -35,7 +35,9 @@ fi
 RUNNER="${RUNNER:-$(command -v sbatch >/dev/null && echo slurm || echo local)}"
 SBATCH_FLAGS="${SBATCH_FLAGS:---gres=gpu:1 --cpus-per-task=8 --mem=64G}"
 CUDA_MODULE="${CUDA_MODULE:-}"
-RUN_TIME="${RUN_TIME:-06:00:00}"      # time limit of one run job (about 3 h on an A100; it continues if stopped)
+RUN_TIME="${RUN_TIME:-06:00:00}"      # time limit of one 100-image run job (about 3 h on an A100; it continues if stopped)
+RUN_TIME_SUB300="${RUN_TIME_SUB300:-12:00:00}"  # time limit of one 300-image run job (about 6-8 h; it continues if stopped)
+RUN_TIME_ALL800="${RUN_TIME_ALL800:-24:00:00}"  # time limit of one 800-image run job (about 16-21 h; it continues if stopped)
 CHECK_TIME="${CHECK_TIME:-01:00:00}"  # time limit of the setup check job
 
 # Lichtenberg course kurs00110 (Ita's group): filled in by itself, no change needed there.
@@ -49,4 +51,10 @@ KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT_ROOT="$S/group_kit_runs"
 LOG_DIR="$OUT_ROOT/logs"
 IDS_FILE="$KIT/subset_100.txt"
+SUB300_FILE="$KIT/subset_300.txt"   # the 100 images + 200 more (fixed), made by prepare_kit.sh
+ALL800_FILE="$KIT/all_800.txt"
+ids_for() { case "$1" in *_all800) echo "$ALL800_FILE";; *_sub300) echo "$SUB300_FILE";; *) echo "$IDS_FILE";; esac; }   # image list of a run, by its name
+time_for() { case "$1" in *_all800) echo "$RUN_TIME_ALL800";; *_sub300) echo "$RUN_TIME_SUB300";; *) echo "$RUN_TIME";; esac; }
+# the best-λ runs (λ 1.6 for both push variants, + neg_cfg and the baseline), by image count
+BEST_100="23 22 3"; BEST_300="24 25 26 27"; BEST_800="10 28 14 18"
 COCO_PATH="$REPO/eval/data/coco_position.jsonl"

@@ -14,6 +14,7 @@ fi
 printf "%-4s %-36s %-9s %-8s %-7s %-9s %s\n" run name images counted scored state "extras/img (main metric)"
 awk -F'\t' 'NR>1{print $1"\t"$4}' "$KIT_DIR/runs.tsv" | while IFS=$'\t' read -r N NAME; do
   D="$OUT_ROOT/$NAME"
+  TOTAL=$(case "$NAME" in *_all800) echo 800;; *_sub300) echo 300;; *) echo 100;; esac)
   IMG=$(ls "$D/images" 2>/dev/null | grep -cE '^bagel_[^_]+\.jpg$')
   CNT=$([ -f "$D/extras/summary.json" ] && echo yes || echo -)
   SCO=$([ -f "$D/score.json" ] && echo yes || echo -)
